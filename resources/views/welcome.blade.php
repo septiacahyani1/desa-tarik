@@ -35,7 +35,7 @@
                 Portal Informasi & Layanan<br>Publik Desa Tarik
             </h1>
             <p class="text-sm md:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Wujudkan tata kelola desa yang transparan dan responsif melalui akses berita terkini, profil desa, informasi fasilitas publik, serta layanan pengaduan warga Desa Tarik.
+                Wujudkan tata kelola desa yang transparan dan responsif melalui akses berita terkini, profil desa, informasi fasilitas publik, potensi desa, serta layanan pengaduan warga Desa Tarik.
             </p>
         </div>
     </section>
@@ -50,7 +50,7 @@
                     Portal Informasi Publik Desa Tarik hadir sebagai wadah komunikasi dan keterbukaan informasi antara pemerintah desa dan masyarakat.
                 </p>
                 <p class="text-slate-600 leading-relaxed mb-6 text-sm md:text-base">
-                    Melalui platform ini, warga dapat mengakses berita terkini, mengenal profil serta fasilitas umum desa, hingga menyampaikan laporan dan aspirasi publik secara transparan, cepat, dan terukur.
+                    Melalui platform ini, warga dapat mengakses berita terkini, mengenal profil, potensi unggulan, serta fasilitas umum desa, hingga menyampaikan laporan dan aspirasi publik secara transparan, cepat, dan terukur.
                 </p>
                 <a href="{{ url('/profil') }}" class="inline-block bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition">
                     Selengkapnya Tentang Desa &rarr;
@@ -254,7 +254,87 @@
         </div>
     </section>
 
-    <!-- 6. Kontak Kami dengan Google Maps -->
+    <!-- 6. Potensi Desa Unggulan -->
+    <section class="bg-slate-100 py-16 md:py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+                <div>
+                    <span class="text-emerald-600 font-bold text-xs tracking-wider uppercase">Keunggulan Wilayah</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Potensi Unggulan Desa Tarik</h2>
+                </div>
+                <a href="{{ url('/potensi') }}" class="text-slate-900 font-semibold text-sm hover:underline">Lihat Semua Potensi &rarr;</a>
+            </div>
+
+            @php
+                $daftarPotensi = $potensisTerbaru ?? collect();
+            @endphp
+
+            @if($daftarPotensi->count() > 0)
+                <div class="grid md:grid-cols-3 gap-8">
+                    @foreach($daftarPotensi as $potensi)
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <div class="relative h-48 bg-slate-200">
+                                    <img src="{{ $resolveMedia($potensi->gambar, 'img/Atas Tarik.png') }}"
+                                         alt="{{ $potensi->judul }}"
+                                         class="w-full h-full object-cover">
+                                    <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-slate-900/90 px-2.5 py-1 rounded uppercase">
+                                        {{ $potensi->kategori }}
+                                    </span>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="font-bold text-lg text-slate-900 mb-2">{{ $potensi->judul }}</h3>
+                                    <p class="text-slate-600 text-sm leading-relaxed">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($potensi->deskripsi), 130) }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <a href="{{ url('/potensi') }}" class="text-emerald-600 font-semibold text-sm hover:underline">
+                                    Detail Potensi &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded uppercase">Pertanian & Pangan</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-3 mb-2">Lahan Pertanian Produktif</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Sektor agraris penghasil komoditas padi dan palawija yang menjadi penopang utama ketahanan pangan dan ekonomi warga Desa Tarik.</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="{{ url('/potensi') }}" class="text-emerald-600 font-semibold text-sm hover:underline">Detail Potensi &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded uppercase">UMKM & Ekonomi</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-3 mb-2">Sentra Perdagangan & UMKM</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Aktivitas ekonomi mikro masyarakat yang berkembang pesat di kawasan Pasar Tarik dan tersebar di empat dusun desa.</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="{{ url('/potensi') }}" class="text-emerald-600 font-semibold text-sm hover:underline">Detail Potensi &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded uppercase">Potensi Strategis</span>
+                            <h3 class="font-bold text-lg text-slate-900 mt-3 mb-2">Kawasan Transit Stasiun Tarik</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">Letak geografis strategis yang dilalui jalur kereta api dan jalan utama kecamatan sehingga mendukung mobilitas dan jasa lokal.</p>
+                        </div>
+                        <div class="pt-4">
+                            <a href="{{ url('/potensi') }}" class="text-emerald-600 font-semibold text-sm hover:underline">Detail Potensi &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    <!-- 7. Kontak Kami dengan Google Maps -->
     <section id="kontak" class="py-20 max-w-7xl mx-auto px-4">
         <div class="text-center mb-12">
             <h2 class="text-3xl font-bold text-slate-900 mb-2">Kontak Kami</h2>
@@ -307,7 +387,6 @@
                 <h3 class="text-xl font-bold text-slate-900 mb-2">Hubungi Kami</h3>
                 <div class="bg-slate-100 p-3 rounded-2xl border border-slate-200 overflow-hidden">
                     <p class="text-xs font-semibold text-slate-500 mb-2 px-1">Peta Lokasi Kantor Desa</p>
-                    <!-- GANTI LINK src DI BAWAH INI DENGAN LINK "EMBED A MAP" DARI GOOGLE MAPS KANTOR DESA TARIK -->
                     <div class="w-full h-48 rounded-xl overflow-hidden border border-slate-200">
                         <iframe
                             src="https://www.google.com/maps?q=Kantor+Desa+Tarik+Sidoarjo&output=embed"

@@ -22,6 +22,7 @@
                 <a href="{{ url('/berita') }}" class="{{ request()->is('berita') ? 'text-slate-950 font-bold border-b-2 border-slate-950 pb-1' : 'hover:text-slate-900' }} transition">Berita</a>
                 <a href="{{ url('/pengaduan') }}" class="{{ request()->is('pengaduan') ? 'text-slate-950 font-bold border-b-2 border-slate-950 pb-1' : 'hover:text-slate-900' }} transition">Pengaduan</a>
                 <a href="{{ url('/fasilitas') }}" class="{{ request()->is('fasilitas') ? 'text-slate-950 font-bold border-b-2 border-slate-950 pb-1' : 'hover:text-slate-900' }} transition">Fasilitas</a>
+                <a href="{{ url('/potensi') }}" class="{{ request()->is('potensi') ? 'text-slate-950 font-bold border-b-2 border-slate-950 pb-1' : 'hover:text-slate-900' }} transition">Potensi Desa</a>
             </nav>
 
             <div class="flex items-center space-x-4">
@@ -49,7 +50,7 @@
                 </p>
             </div>
             <div class="md:text-right">
-                <p class="text-slate-300 text-sm font-medium">info@desatarik.id | 085784457716</p>
+                <p class="text-slate-300 text-sm font-medium">(031)8970345</p>
                 <div class="mt-3 space-x-4 text-xs text-slate-500">
                     <a href="{{ url('/admin/login') }}" class="hover:text-slate-300 transition">Portal Perangkat Desa</a>
                     <span>&bull;</span>

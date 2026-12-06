@@ -42,6 +42,15 @@
                         <span>Manajemen Konten</span>
                     </a>
 
+                    <a href="{{ url('/admin/potensi') }}"
+                       class="flex items-center space-x-3.5 px-4 py-3 rounded-xl transition {{ request()->is('admin/potensi*') ? 'bg-slate-800/90 text-white font-semibold' : 'text-slate-400 hover:bg-slate-800/50 hover:text-white font-medium' }}">
+                        <!-- Icon Sparkles / Potensi Desa -->
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        <span>Potensi Desa</span>
+                    </a>
+
                     <a href="{{ url('/admin/profil') }}"
                        class="flex items-center space-x-3.5 px-4 py-3 rounded-xl transition {{ request()->is('admin/profil*') ? 'bg-slate-800/90 text-white font-semibold' : 'text-slate-400 hover:bg-slate-800/50 hover:text-white font-medium' }}">
                         <!-- Icon Gear / Pengaturan -->
